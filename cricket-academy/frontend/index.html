@@ -1,0 +1,473 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cricket Academy Management</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">🏏</div>
+            <div>
+                <h2>CricketPro</h2>
+                <span>Academy Management</span>
+            </div>
+        </div>
+
+        <div class="nav-label">MENU</div>
+
+        <nav>
+            <button class="nav-link active" data-page="dashboard">
+                <i data-lucide="layout-dashboard"></i> Dashboard
+            </button>
+            <button class="nav-link" data-page="players">
+                <i data-lucide="users"></i> Players
+            </button>
+            <button class="nav-link" data-page="coaches">
+                <i data-lucide="user-round"></i> Coaches
+            </button>
+            <button class="nav-link" data-page="attendance">
+                <i data-lucide="calendar-check"></i> Attendance
+            </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="academy-card">
+                <span class="academy-ball">🏆</span>
+                <h3>Train. Play. Win.</h3>
+                <p>Building the next generation of cricket champions.</p>
+            </div>
+            <div class="admin-profile">
+                <div class="avatar">A</div>
+                <div>
+                    <strong>Administrator</strong>
+                    <span>Academy Admin</span>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div>
+                <p class="topbar-date" id="currentDate"></p>
+                <h2 id="pageHeading">Dashboard</h2>
+            </div>
+            <div class="topbar-right">
+                <span class="system-status"><span></span> System Online</span>
+                <div class="top-avatar">A</div>
+            </div>
+        </header>
+
+        <!-- DASHBOARD -->
+        <section id="dashboard" class="page-section active">
+            <div class="welcome-banner">
+                <div>
+                    <span class="welcome-tag">ACADEMY OVERVIEW</span>
+                    <h1>Welcome to CricketPro 👋</h1>
+                    <p>Manage your players, coaches and daily training activities.</p>
+                </div>
+                <div class="banner-emoji">🏏</div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon green"><i data-lucide="users"></i></div>
+                    <p>Total Players</p>
+                    <h2 id="totalPlayers">0</h2>
+                    <span>Registered players</span>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon orange"><i data-lucide="user-round"></i></div>
+                    <p>Total Coaches</p>
+                    <h2 id="totalCoaches">0</h2>
+                    <span>Academy coaches</span>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon blue"><i data-lucide="calendar-check"></i></div>
+                    <p>Present Today</p>
+                    <h2 id="presentToday">0</h2>
+                    <span>Players marked present</span>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon purple"><i data-lucide="activity"></i></div>
+                    <p>Attendance Rate</p>
+                    <h2 id="attendanceRate">0%</h2>
+                    <span>Today's attendance</span>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Academy Overview</h3>
+                            <p>Your academy at a glance</p>
+                        </div>
+                        <span class="panel-icon">📊</span>
+                    </div>
+                    <div class="overview-row">
+                        <div class="overview-info">
+                            <span>Players registered</span>
+                            <strong id="overviewPlayers">0</strong>
+                        </div>
+                        <div class="progress-track"><div id="playerProgress" class="progress-fill"></div></div>
+                    </div>
+                    <div class="overview-row">
+                        <div class="overview-info">
+                            <span>Coaches registered</span>
+                            <strong id="overviewCoaches">0</strong>
+                        </div>
+                        <div class="progress-track"><div id="coachProgress" class="progress-fill orange-fill"></div></div>
+                    </div>
+                    <div class="overview-row">
+                        <div class="overview-info">
+                            <span>Today's attendance</span>
+                            <strong id="overviewAttendance">0%</strong>
+                        </div>
+                        <div class="progress-track"><div id="attendanceProgress" class="progress-fill blue-fill"></div></div>
+                    </div>
+                </div>
+
+                <div class="panel quick-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Quick Actions</h3>
+                            <p>Manage your academy faster</p>
+                        </div>
+                        <span class="panel-icon">⚡</span>
+                    </div>
+                    <button class="quick-action" onclick="openPlayerModal()">
+                        <span class="quick-icon green">＋</span>
+                        <span><strong>Add New Player</strong><small>Register a player</small></span>
+                        <i data-lucide="chevron-right"></i>
+                    </button>
+                    <button class="quick-action" onclick="openCoachModal()">
+                        <span class="quick-icon orange">＋</span>
+                        <span><strong>Add New Coach</strong><small>Register a coach</small></span>
+                        <i data-lucide="chevron-right"></i>
+                    </button>
+                    <button class="quick-action" onclick="showPage('attendance')">
+                        <span class="quick-icon blue"><i data-lucide="calendar-check"></i></span>
+                        <span><strong>Mark Attendance</strong><small>Track daily attendance</small></span>
+                        <i data-lucide="chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="panel recent-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3>Recently Registered Players</h3>
+                        <p>Latest players added to your academy</p>
+                    </div>
+                    <button class="text-button" onclick="showPage('players')">View All →</button>
+                </div>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                        <tr>
+                            <th>Player</th>
+                            <th>Age</th>
+                            <th>Playing Role</th>
+                            <th>Batting Style</th>
+                            <th>Phone</th>
+                        </tr>
+                        </thead>
+                        <tbody id="recentPlayersBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- PLAYERS -->
+        <section id="players" class="page-section">
+            <div class="section-heading">
+                <div>
+                    <p>Register and manage your academy players.</p>
+                </div>
+                <button class="primary-button" onclick="openPlayerModal()">
+                    <i data-lucide="plus"></i> Add Player
+                </button>
+            </div>
+
+            <div class="mini-stats">
+                <div class="mini-stat"><span>Total Players</span><strong id="playerCount">0</strong></div>
+                <div class="mini-stat"><span>Male Players</span><strong id="malePlayers">0</strong></div>
+                <div class="mini-stat"><span>Female Players</span><strong id="femalePlayers">0</strong></div>
+            </div>
+
+            <div class="panel management-panel">
+                <div class="table-toolbar">
+                    <div>
+                        <h3>All Players</h3>
+                        <p>Player registration records</p>
+                    </div>
+                    <input type="search" id="playerSearch" placeholder="Search players..." oninput="renderPlayers()">
+                </div>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                        <tr>
+                            <th>Player</th>
+                            <th>Age</th>
+                            <th>Gender</th>
+                            <th>Playing Role</th>
+                            <th>Batting</th>
+                            <th>Phone</th>
+                            <th>Actions</th>
+                        </tr>
+                        </thead>
+                        <tbody id="playersTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- COACHES -->
+        <section id="coaches" class="page-section">
+            <div class="section-heading">
+                <div>
+                    <p>Manage your academy coaching staff.</p>
+                </div>
+                <button class="primary-button" onclick="openCoachModal()">
+                    <i data-lucide="plus"></i> Add Coach
+                </button>
+            </div>
+
+            <div class="mini-stats">
+                <div class="mini-stat"><span>Total Coaches</span><strong id="coachCount">0</strong></div>
+                <div class="mini-stat"><span>Average Experience</span><strong id="averageExperience">0 yrs</strong></div>
+                <div class="mini-stat"><span>Specializations</span><strong id="specializationCount">0</strong></div>
+            </div>
+
+            <div class="panel management-panel">
+                <div class="table-toolbar">
+                    <div>
+                        <h3>All Coaches</h3>
+                        <p>Coach registration records</p>
+                    </div>
+                    <input type="search" id="coachSearch" placeholder="Search coaches..." oninput="renderCoaches()">
+                </div>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                        <tr>
+                            <th>Coach</th>
+                            <th>Age</th>
+                            <th>Gender</th>
+                            <th>Specialization</th>
+                            <th>Experience</th>
+                            <th>Phone</th>
+                            <th>Actions</th>
+                        </tr>
+                        </thead>
+                        <tbody id="coachesTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ATTENDANCE -->
+        <section id="attendance" class="page-section">
+            <div class="section-heading">
+                <div>
+                    <p>Track and manage daily player attendance.</p>
+                </div>
+            </div>
+
+            <div class="attendance-summary">
+                <div class="attendance-summary-card">
+                    <span>Total Players</span>
+                    <strong id="attendanceTotal">0</strong>
+                </div>
+                <div class="attendance-summary-card present-summary">
+                    <span>Present</span>
+                    <strong id="attendancePresent">0</strong>
+                </div>
+                <div class="attendance-summary-card absent-summary">
+                    <span>Absent</span>
+                    <strong id="attendanceAbsent">0</strong>
+                </div>
+                <div class="attendance-summary-card">
+                    <span>Not Marked</span>
+                    <strong id="attendanceUnmarked">0</strong>
+                </div>
+            </div>
+
+            <div class="panel attendance-panel">
+                <div class="attendance-toolbar">
+                    <div>
+                        <h3>Daily Attendance</h3>
+                        <p>Select a date and mark each player's status.</p>
+                    </div>
+                    <div class="attendance-controls">
+                        <input type="date" id="attendanceDate">
+                        <button class="secondary-button" onclick="loadAttendance()">View</button>
+                        <button class="primary-button" onclick="saveAttendance()">
+                            <i data-lucide="save"></i> Save Attendance
+                        </button>
+                    </div>
+                </div>
+
+                <div class="attendance-legend">
+                    <span><i class="legend-dot present-dot"></i> Present</span>
+                    <span><i class="legend-dot absent-dot"></i> Absent</span>
+                    <span><i class="legend-dot unmarked-dot"></i> Not marked</span>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                        <tr>
+                            <th>Player</th>
+                            <th>Playing Role</th>
+                            <th>Phone</th>
+                            <th>Attendance Status</th>
+                        </tr>
+                        </thead>
+                        <tbody id="attendanceTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<!-- PLAYER / COACH MODAL -->
+<div class="modal-overlay" id="recordModal">
+    <div class="modal">
+        <div class="modal-heading">
+            <div>
+                <h2 id="modalTitle">Add Player</h2>
+                <p id="modalSubtitle">Enter the registration details below.</p>
+            </div>
+            <button class="close-button" onclick="closeModal()">×</button>
+        </div>
+
+        <form id="recordForm">
+            <input type="hidden" id="recordId">
+            <input type="hidden" id="recordType">
+
+            <div class="form-grid">
+                <div class="form-group full-width">
+                    <label>Full Name *</label>
+                    <input type="text" id="fullName" placeholder="Enter full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Age *</label>
+                    <input type="number" id="age" min="5" max="80" placeholder="Enter age" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Gender</label>
+                    <select id="gender">
+                        <option value="">Select gender</option>
+                        <option>Male</option>
+                        <option>Female</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group" id="battingGroup">
+                    <label>Batting Style</label>
+                    <select id="battingStyle">
+                        <option value="">Select batting style</option>
+                        <option>Right Handed</option>
+                        <option>Left Handed</option>
+                    </select>
+                </div>
+
+                <div class="form-group" id="bowlingGroup">
+                    <label>Bowling Style</label>
+                    <select id="bowlingStyle">
+                        <option value="">Select bowling style</option>
+                        <option>Fast</option>
+                        <option>Medium Fast</option>
+                        <option>Off Spin</option>
+                        <option>Leg Spin</option>
+                        <option>Left Arm Spin</option>
+                        <option>None</option>
+                    </select>
+                </div>
+
+                <div class="form-group" id="roleGroup">
+                    <label>Playing Role</label>
+                    <select id="playingRole">
+                        <option value="">Select role</option>
+                        <option>Batsman</option>
+                        <option>Bowler</option>
+                        <option>All-rounder</option>
+                        <option>Wicket Keeper</option>
+                    </select>
+                </div>
+
+                <div class="form-group" id="specializationGroup">
+                    <label>Specialization</label>
+                    <select id="specialization">
+                        <option value="">Select specialization</option>
+                        <option>Batting</option>
+                        <option>Fast Bowling</option>
+                        <option>Spin Bowling</option>
+                        <option>Wicket Keeping</option>
+                        <option>Fielding</option>
+                        <option>Fitness</option>
+                    </select>
+                </div>
+
+                <div class="form-group" id="experienceGroup">
+                    <label>Experience (Years)</label>
+                    <input type="number" id="experience" min="0" placeholder="Enter experience">
+                </div>
+
+                <div class="form-group full-width">
+                    <label>Phone Number *</label>
+                    <input type="tel" id="phone" placeholder="Enter phone number" required>
+                </div>
+
+                <div class="form-group full-width">
+                    <label>Joining Date</label>
+                    <input type="date" id="joiningDate">
+                </div>
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="secondary-button" onclick="closeModal()">Cancel</button>
+                <button type="submit" class="primary-button" id="submitButton">Save Record</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- DELETE CONFIRMATION -->
+<div class="modal-overlay" id="deleteModal">
+    <div class="confirm-modal">
+        <div class="delete-icon">!</div>
+        <h2>Delete Record?</h2>
+        <p>Are you sure you want to delete this record? This action cannot be undone.</p>
+        <div class="modal-actions">
+            <button class="secondary-button" onclick="closeDeleteModal()">Cancel</button>
+            <button class="danger-button" onclick="confirmDelete()">Delete</button>
+        </div>
+    </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="script.js"></script>
+<script>
+    lucide.createIcons();
+</script>
+</body>
+</html>
